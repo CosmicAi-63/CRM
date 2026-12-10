@@ -1,0 +1,15 @@
+{
+  "name": "simple-crm",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A simple CRM that saves contacts to a file on your Mac.",
+  "license": "MIT",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build --target aarch64-apple-darwin"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

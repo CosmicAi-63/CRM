@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Simple CRM</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="titlebar" data-tauri-drag-region>
+    <div class="title" data-tauri-drag-region>
+      <h1 data-tauri-drag-region>Contacts</h1>
+      <span id="count" class="count"></span>
+    </div>
+    <div class="theme" role="radiogroup" aria-label="Appearance">
+      <button type="button" role="radio" data-theme="system">Auto</button>
+      <button type="button" role="radio" data-theme="light">Light</button>
+      <button type="button" role="radio" data-theme="dark">Dark</button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4 4" /></svg>
+      <input id="search" type="search" placeholder="Search contacts" autocomplete="off" spellcheck="false" aria-label="Search contacts" />
+    </label>
+    <div class="actions">
+      <button type="button" class="btn" id="exportXlsx" title="Export all contacts to an Excel file">Export Excel</button>
+      <button type="button" class="btn" id="exportCsv" title="Export all contacts to a CSV file">Export CSV</button>
+      <button type="button" class="btn primary" id="addBtn" title="New contact (⌘N)">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg>New contact
+      </button>
+    </div>
+  </div>
+
+  <div id="updateBar" class="update-bar" role="status" hidden>
+    <span id="updateText"></span>
+    <span class="spacer"></span>
+    <button type="button" class="btn small" id="updateLater">Later</button>
+    <button type="button" class="btn small primary" id="updateBtn">Update now</button>
+  </div>
+
+  <main id="main">
+    <table id="table" class="list" hidden>
+      <thead>
+        <tr>
+          <th class="c-name">Name</th>
+          <th class="c-email">Email</th>
+          <th class="c-phone">Phone</th>
+          <th class="c-status">Status</th>
+          <th class="c-follow">Follow-up</th>
+          <th class="c-date">Date</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+
+    <div id="empty" class="empty" hidden>
+      <p class="empty-title">No contacts yet</p>
+      <p class="empty-sub">Add the people you talk to. Everything is saved on this computer.</p>
+      <button type="button" class="btn primary" id="emptyAdd">Add your first contact</button>
+    </div>
+
+    <div id="noMatch" class="empty" hidden>
+      <p class="empty-title">No matches</p>
+      <p class="empty-sub" id="noMatchText"></p>
+    </div>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="formTitle">
+    <form id="form" method="dialog" novalidate>
+      <h2 id="formTitle">New contact</h2>
+
+      <div class="grid">
+        <label class="field full">
+          <span>Name <em>required</em></span>
+          <input name="name" type="text" autocomplete="off" maxlength="200" />
+          <small class="error" id="nameError" hidden>Please enter a name.</small>
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input name="email" type="email" autocomplete="off" spellcheck="false" maxlength="320" />
+          <small class="error" id="emailError" hidden>This email looks incomplete.</small>
+        </label>
+        <label class="field">
+          <span>Phone</span>
+          <input name="phone" type="tel" autocomplete="off" maxlength="50" />
+        </label>
+        <label class="field">
+          <span>Company</span>
+          <input name="company" type="text" autocomplete="off" maxlength="200" />
+        </label>
+        <label class="field">
+          <span>Status</span>
+          <select name="status">
+            <option value="">None</option>
+            <option>Lead</option>
+            <option>Prospect</option>
+            <option>Client</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Date</span>
+          <input name="date" type="date" />
+        </label>
+        <label class="field">
+          <span>Follow-up date</span>
+          <input name="followUp" type="date" />
+        </label>
+        <label class="field full">
+          <span>What we talked about</span>
+          <textarea name="notes" rows="5" maxlength="20000"></textarea>
+        </label>
+      </div>
+
+      <footer class="form-actions">
+        <button type="button" class="btn danger" id="deleteBtn" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn primary" id="saveBtn">Save</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="ctxMenu" class="ctx-menu" role="menu" hidden>
+    <button type="button" role="menuitem" data-action="edit">Edit</button>
+    <div class="ctx-sep" role="separator"></div>
+    <button type="button" role="menuitem" data-action="delete" class="danger">Delete</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toastText"></span>
+    <button type="button" id="toastAction" class="toast-action" hidden></button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

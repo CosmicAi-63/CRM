@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSDocumentsFolderUsageDescription</key>
+  <string>Simple CRM saves your contacts in Documents/Simple CRM.</string>
+  <key>NSDownloadsFolderUsageDescription</key>
+  <string>Simple CRM saves exported files to your Downloads folder.</string>
+</dict>
+</plist>
