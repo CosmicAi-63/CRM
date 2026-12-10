@@ -1,130 +1,87 @@
 # Simple CRM
 
-A very simple contact list for your Mac. After each conversation, save who you talked to and what you talked about. Then export everything to Excel or CSV.
+## ⬇️ [Download Simple CRM for Mac](https://github.com/CosmicAi-63/crm/releases/latest/download/Simple-CRM.dmg)
 
-- **Private:** contacts stay on your computer, in one file. There is no account, no cloud, and no tracking.
-- **Small:** a native Mac app built with [Tauri](https://tauri.app) (Rust). It uses the Mac's own Safari engine, so it does not ship a browser.
-- **Updates itself:** when a new version is out, the app shows **Update now**. One click installs it.
+For Macs with an Apple chip (M1 or newer).
 
-> Platform: **Mac with Apple chip (M1 or newer)**, macOS 11 Big Sur or later.
+### Install
+
+1. Click the download link above.
+2. Open **Simple-CRM.dmg** from your Downloads folder.
+3. Drag **Simple CRM** into **Applications**.
+4. Open **Simple CRM** from Applications.
+
+**If your Mac says "Apple could not verify Simple CRM"** (this happens one time only):
+
+1. Click **Done**.
+2. Open **System Settings > Privacy & Security**.
+3. Scroll down and click **Open Anyway**.
+4. Enter your Mac password and click **Open**.
+
+If the Mac asks to use your **Documents** folder, click **Allow**. That is where your contacts are saved.
 
 ---
 
-## Features
+## What it does
 
-- Fields: name (required), email, phone, company, status (Lead / Prospect / Client), follow-up date, date (filled in for you), and "What we talked about".
-- Search by name, company, email, phone, status, or notes.
-- Click a contact to edit it. **Right-click** a contact to **Edit** or **Delete** it.
-- **Export Excel** (.xlsx) and **Export CSV** buttons.
-- **Auto / Light / Dark** look. Auto follows your Mac.
-- Late follow-ups show in red. Follow-ups due today show "Today".
+A simple place to save the people you talk to.
 
-## Install
+- Save a name, email, phone, company, status, follow-up date, and notes about your conversation.
+- Search your contacts.
+- Click a contact to edit it. Right-click a contact to edit or delete it.
+- Export your contacts to Excel or CSV.
+- Choose Auto, Light, or Dark.
 
-1. Open the [latest release](https://github.com/CosmicAi-63/crm/releases/latest).
-2. Download the file that ends in **`_aarch64.dmg`**.
-3. Double-click the `.dmg`. Drag **Simple CRM** into **Applications**.
-4. Open **Simple CRM** from Applications.
+## Your contacts are private
 
-### "Apple could not verify Simple CRM"
-
-You will see this message the first time. The app is not registered with Apple (that costs $99 a year), so macOS asks you to confirm one time.
-
-1. Click **Done** (not "Move to Trash").
-2. Open **System Settings > Privacy & Security**.
-3. Scroll down. Next to "Simple CRM was blocked", click **Open Anyway**.
-4. Enter your Mac password, then click **Open**.
-
-You only do this once. Updates normally install without the message.
-
-<details>
-<summary>Other option: use Terminal</summary>
-
-```sh
-xattr -dr com.apple.quarantine "/Applications/Simple CRM.app"
-```
-
-Then open the app as normal.
-</details>
-
-If macOS asks for access to your **Documents** folder, click **Allow**. The app saves your contacts there.
-
-## Your data
-
-| What | Where |
-|---|---|
-| Contacts | `~/Documents/Simple CRM/contacts.json` |
-| Backup of the last save | `~/Documents/Simple CRM/contacts.backup.json` |
-| Look setting | `~/Documents/Simple CRM/settings.json` |
-
-- To open the folder: **File > Show Data File**.
-- To move to a new Mac: copy the `Simple CRM` folder into `Documents` on the new Mac.
-- Every person who installs the app has their own separate list. Nothing is shared.
-- If the contacts file ever gets damaged, the app opens the backup instead and never writes over the damaged file.
+- Your contacts are saved only on your Mac, in **Documents > Simple CRM**.
+- Nothing is uploaded. There is no account.
+- To see the file, click **File > Show Data File**.
+- To move to a new Mac, copy the **Simple CRM** folder into Documents on the new Mac.
 
 ## Updates
 
-- The app checks for a new version each time it opens.
-- If there is one, a bar shows **Version X is ready to install**. Click **Update now**. The app restarts on the new version.
-- To check by hand: **Simple CRM > Check for Updates…**
-- Updates never touch your contacts.
-- Each update is signed. The app installs only updates signed with this project's private key.
+When a new version is ready, the app shows an **Update now** button. Click it, and the app restarts on the new version. Your contacts stay the same.
 
-## Keyboard shortcuts
+## Shortcuts
 
-| Action | Keys |
+| Do this | Press |
 |---|---|
 | New contact | ⌘N |
 | Search | ⌘F |
-| Save the form | ⌘Enter |
-| Close the form | Esc |
+| Save | ⌘Enter |
 | Export to Excel | ⌘E |
-| Export to CSV | ⇧⌘E |
 
 ---
 
-## For the maintainer
+<details>
+<summary><b>For the developer</b></summary>
 
-### Publish an update
+**Publish an update**
 
-1. Make the change.
-2. Set the new version (this updates three files):
-   ```sh
-   node scripts/set-version.mjs 1.0.1
-   ```
-3. Commit, tag, and push:
-   ```sh
-   git commit -am "Release v1.0.1"
-   git tag v1.0.1
-   git push --follow-tags
-   ```
-4. GitHub Actions builds the app on an Apple Silicon Mac, signs the update, and publishes the release (about 5–10 minutes). Installed apps then show **Update now**.
+```sh
+node scripts/set-version.mjs 1.0.1
+git commit -am "Release v1.0.1"
+git tag v1.0.1
+git push --follow-tags
+```
 
-The workflow needs one repository secret, `TAURI_SIGNING_PRIVATE_KEY` (Settings > Secrets and variables > Actions). If this key is lost, installed apps cannot accept new updates: you must make a new key, update `plugins.updater.pubkey` in `src-tauri/tauri.conf.json`, and everyone must install the new version by hand one time.
+GitHub then builds the new version (about 10 minutes). Everyone gets the **Update now** button.
 
-### Build on your own Mac
+This needs the GitHub secret `TAURI_SIGNING_PRIVATE_KEY`. Keep a backup of that key. Without it, you cannot send updates.
 
-Requirements: Xcode Command Line Tools (`xcode-select --install`), [Rust](https://rustup.rs), and Node.js 20 or later.
+**Run it on your own Mac**
+
+Install Xcode tools (`xcode-select --install`), [Rust](https://rustup.rs), and Node.js. Then:
 
 ```sh
 npm install
-npm run dev      # run the app in development mode
-npm run build    # build the .app and .dmg for Apple Silicon
-cargo test --manifest-path src-tauri/Cargo.toml   # run the tests
+npm run dev
 ```
 
-The build is in `src-tauri/target/aarch64-apple-darwin/release/bundle/`.
+Built with [Tauri](https://tauri.app).
 
-### Project layout
-
-```
-src/                     Screens: index.html, styles.css, app.js (no framework)
-src-tauri/src/store.rs   Saving, loading, backups, CSV and Excel export (with tests)
-src-tauri/src/lib.rs     App setup, menu bar, and the commands the screens call
-src-tauri/tauri.conf.json  App name, version, window, updater settings
-scripts/set-version.mjs  Sets the version number in all files
-.github/workflows/       Tests on every push; release build on every version tag
-```
+</details>
 
 ## License
 

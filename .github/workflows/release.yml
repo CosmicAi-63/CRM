@@ -52,7 +52,18 @@ jobs:
         with:
           tagName: v__VERSION__
           releaseName: 'Simple CRM v__VERSION__'
-          releaseBody: 'Download **Simple.CRM_*_aarch64.dmg** below (Mac with Apple chip). Already installed? The app updates itself: open it and click **Update now**.'
+          releaseBody: 'Download **Simple-CRM.dmg** below (Mac with Apple chip). Already installed? Open the app and click **Update now**.'
           releaseDraft: false
           prerelease: false
           args: --target aarch64-apple-darwin
+
+      # Also upload the installer as "Simple-CRM.dmg", so this link always gets the newest version:
+      # https://github.com/CosmicAi-63/crm/releases/latest/download/Simple-CRM.dmg
+      - name: Upload a fixed-name copy of the installer
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          DMG=$(ls src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg | head -1)
+          cp "$DMG" Simple-CRM.dmg
+          gh release upload "v$VERSION" Simple-CRM.dmg --clobber
