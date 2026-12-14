@@ -62,8 +62,7 @@ When a new version is ready, the app shows an **Update now** button. Click it, a
 ```sh
 node scripts/set-version.mjs 1.0.1
 git commit -am "Release v1.0.1"
-git tag v1.0.1
-git push --follow-tags
+git push origin main main:release
 ```
 
 GitHub then builds the new version (about 10 minutes). Everyone gets the **Update now** button.

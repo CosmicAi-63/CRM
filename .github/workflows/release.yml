@@ -1,10 +1,11 @@
 name: Release
 
-# Runs when a version tag such as v1.0.1 is pushed.
+# Runs when the "release" branch is pushed (or a version tag such as v1.0.1).
 # Builds the Apple Silicon app on a real Mac, signs the update,
 # and publishes a GitHub Release with latest.json for the in-app updater.
 on:
   push:
+    branches: [release]
     tags: ['v*']
   workflow_dispatch:
 

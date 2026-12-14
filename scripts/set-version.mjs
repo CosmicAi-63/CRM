@@ -16,4 +16,4 @@ json('package.json', (d) => (d.version = v));
 json('src-tauri/tauri.conf.json', (d) => (d.version = v));
 const cargo = 'src-tauri/Cargo.toml';
 fs.writeFileSync(cargo, fs.readFileSync(cargo, 'utf8').replace(/^version = ".*"$/m, `version = "${v}"`));
-console.log(`Version set to ${v}. Next: git commit -am "Release v${v}" && git tag v${v} && git push --follow-tags`);
+console.log(`Version set to ${v}. Next: git commit -am "Release v${v}" && git push origin main main:release`);
